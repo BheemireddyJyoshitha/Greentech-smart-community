@@ -1,0 +1,22 @@
+[
+  {
+    "id": "proj-1",
+    "name": "Community Garden Restoration",
+    "relatedInitiative": "Green Spaces & Urban Agriculture",
+    "description": "Transformed an untended 450 sq. meter weed patch into 16 raised wooden planter boxes, composting barrels, and native pollinator beds.",
+    "beforeImage": "/images/projects/before-garden.jpg",
+    "afterImage": "/images/projects/after-garden.jpg",
+    "completionDate": "October 2026",
+    "communityImpact": "25 plants added · 18 residents participated"
+  },
+  {
+    "id": "proj-2",
+    "name": "Central Greenway Solar Pathway Lighting",
+    "relatedInitiative": "Sustainability & Neighborhood Safety",
+    "description": "Replaced dark, cracked pedestrian pavement with permeable paving and 45 autonomous motion-sensing solar LED bollards.",
+    "beforeImage": "/images/projects/before-pathway.jpg",
+    "afterImage": "/images/projects/after-pathway.jpg",
+    "completionDate": "September 2026",
+    "communityImpact": "45 solar lights installed · 38% reduction in common nighttime electricity usage"
+  }
+]

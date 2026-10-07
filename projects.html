@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Projects - Before & After - Smart Community Initiatives</title>
+    <meta name="description" content="Visual transformations and completed community improvement projects." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- Mobile Header Bar -->
+    <header class="portal-mobile-bar">
+      <a href="/index.html" class="logo-link" title="Go to Home Page">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </span>
+        <span style="font-size: 1.1rem;">Smart Community</span>
+      </a>
+
+      <button type="button" class="mobile-toggle" id="portal-mobile-toggle" aria-label="Toggle navigation drawer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+
+    <div class="portal-layout">
+      <!-- SIDEBAR -->
+      <aside class="portal-sidebar" id="portal-sidebar">
+        <div class="portal-brand">
+          <a href="/index.html" class="logo-link" title="Go to Home Page">
+            <span class="logo-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </span>
+            <span style="font-size: 1.1rem;">Smart Community</span>
+          </a>
+        </div>
+
+        <ul class="portal-nav-list">
+          <li class="portal-nav-item">
+            <a href="user-dashboard.html" onclick="goToDashboard(event)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="initiatives.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+              <span>Initiatives</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="polls.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 20V10"></path>
+                <path d="M12 20V4"></path>
+                <path d="M6 20v-6"></path>
+              </svg>
+              <span>Polls</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="damage-reports.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Damage Reports</span>
+            </a>
+          </li>
+          <li class="portal-nav-item active">
+            <a href="projects.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span>Projects</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="impact.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Impact</span>
+            </a>
+          </li>
+          <li class="portal-nav-item logout-item" style="margin-top: auto;">
+            <button type="button" onclick="logout()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Logout</span>
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="portal-main">
+        <div class="portal-container">
+          <div class="dashboard-greeting-wrap">
+            <h1 class="dashboard-greeting-title">Community Projects</h1>
+            <p class="dashboard-greeting-sub">See how resident initiatives transform shared spaces from underutilized plots into vibrant community assets.</p>
+          </div>
+
+          <!-- DYNAMIC PROJECTS SHOWCASE (LOADED FROM js/projects.js & localStorage) -->
+          <div id="projects-showcase-container">
+            <!-- Dynamically populated from localStorage with default fallbacks -->
+          </div>
+
+          <!-- UPCOMING PROJECT PREVIEW -->
+          <div style="background-color: var(--color-light-green); border: 1px solid rgba(63, 111, 82, 0.15); border-radius: var(--radius-xl); padding: 32px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 16px;">
+            <div>
+              <span class="block-kicker">Next Milestone</span>
+              <h3 style="font-size: 1.3rem; font-weight: 700; color: var(--color-text); margin-top: 4px;">
+                Children's Inclusive Sensory Playground
+              </h3>
+              <p style="color: var(--color-text-muted); font-size: 0.925rem; max-width: 600px; margin-top: 6px;">
+                Scheduled for Q4 2026. Will replace aged steel swings with sensory timber equipment, wheelchair-accessible carousels, and soft rubber safety surfacing.
+              </p>
+            </div>
+            <a href="initiatives.html" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.9rem;">
+              Suggest Another Project
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- JS -->
+    <script src="/js/data-store.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script type="module" src="/src/firebase.ts"></script>
+    <script src="/js/projects.js"></script>
+  </body>
+</html>

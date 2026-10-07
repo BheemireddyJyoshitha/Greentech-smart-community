@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ann-1",
+    "title": "Community Herb & Vegetable Garden Phase 2 Groundbreaking",
+    "relatedInitiative": "Green Spaces & Urban Agriculture",
+    "date": "October 2, 2026",
+    "shortDescription": "Ground preparation begins this Saturday behind Block 4. All families and gardening enthusiasts are invited to participate in planting native herbs and saplings.",
+    "image": "/images/announcement_garden.jpg",
+    "details": "The community urban garden initiative is expanding into its second phase with 16 new raised wooden beds, composting stations, and drip irrigation. Families who wish to reserve a planter box can register during Saturday's orientation."
+  },
+  {
+    "id": "ann-2",
+    "title": "Installation of Energy-Saving Solar Pathway Bollards",
+    "relatedInitiative": "Solar Pathway Lighting Initiative",
+    "date": "September 28, 2026",
+    "shortDescription": "Installation of 45 solar bollard lights along the central greenway and walking loop has completed, reducing night energy usage by 38%.",
+    "image": "/images/announcement_solar.jpg",
+    "details": "Contractors have completed lighting upgrades across Blocks 1 through 6. The motion-sensing ambient LED pathway lights ensure continuous nocturnal visibility while reducing grid electricity reliance."
+  },
+  {
+    "id": "ann-3",
+    "title": "Quarterly Electronic Waste & Battery Recycling Drive",
+    "relatedInitiative": "Zero-Waste Residential Campaign",
+    "date": "September 22, 2026",
+    "shortDescription": "Drop-off bins for old electronics, cables, batteries, and appliances are now stationed at the Block 3 community pavilion through Sunday.",
+    "image": null,
+    "details": "In partnership with local certified e-waste processors, all collected electronics will be safely dismantled, recycled, and diverted from landfills. Bring your old gadgets to the marked collection bins."
+  }
+]

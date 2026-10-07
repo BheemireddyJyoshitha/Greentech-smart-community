@@ -1,0 +1,6 @@
+{
+  "name": "Smart Community Initiatives",
+  "description": "A residential community platform where residents and administrators participate in community initiatives, announcements, polls, damage reporting, and community improvement projects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

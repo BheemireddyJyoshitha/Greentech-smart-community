@@ -1,0 +1,23 @@
+[
+  {
+    "id": "poll-1",
+    "question": "Which amenity should the community prioritize for the Central Park area in Q4?",
+    "category": "Amenities",
+    "options": [
+      { "id": "opt-1", "text": "Additional shaded bench seating & gazebo", "votes": 48 },
+      { "id": "opt-2", "text": "Dedicated fenced dog recreation zone", "votes": 72 },
+      { "id": "opt-3", "text": "Outdoor calisthenics & fitness equipment", "votes": 53 },
+      { "id": "opt-4", "text": "Covered bicycle repair & air pump station", "votes": 31 }
+    ]
+  },
+  {
+    "id": "poll-2",
+    "question": "Preferred frequency for community weekend organic farmers & artisans market:",
+    "category": "Community Events",
+    "options": [
+      { "id": "opt-a", "text": "Every Saturday morning (Weekly)", "votes": 64 },
+      { "id": "opt-b", "text": "Bi-weekly (Twice a month)", "votes": 95 },
+      { "id": "opt-c", "text": "Monthly festival edition", "votes": 27 }
+    ]
+  }
+]

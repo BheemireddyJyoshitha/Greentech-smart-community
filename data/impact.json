@@ -1,0 +1,80 @@
+{
+  "summary": {
+    "totalTreesPlanted": 128,
+    "totalWasteRecycledKg": 3850,
+    "totalWaterSavedL": 14200,
+    "totalEnergySavedKwh": 4820,
+    "totalVolunteers": 340,
+    "totalCompletedInitiatives": 18
+  },
+  "months": [
+    {
+      "month": "October 2026",
+      "status": "In Progress",
+      "treesPlanted": 32,
+      "treesTarget": 40,
+      "wasteRecycledKg": 126,
+      "wasteTarget": 150,
+      "waterSavedL": 3250,
+      "waterTarget": 4000,
+      "energySavedKwh": 1240,
+      "energyTarget": 1500,
+      "volunteers": 84,
+      "volunteersTarget": 100,
+      "completedInitiatives": 7,
+      "completedInitiativesTarget": 8,
+      "highlight": "Groundbreaking of Block 4 Herb Garden & installation of West Loop solar bollards."
+    },
+    {
+      "month": "September 2026",
+      "status": "Completed",
+      "treesPlanted": 42,
+      "treesTarget": 40,
+      "wasteRecycledKg": 145,
+      "wasteTarget": 140,
+      "waterSavedL": 4100,
+      "waterTarget": 4000,
+      "energySavedKwh": 1380,
+      "energyTarget": 1300,
+      "volunteers": 96,
+      "volunteersTarget": 90,
+      "completedInitiatives": 5,
+      "completedInitiativesTarget": 5,
+      "highlight": "Central Greenway pedestrian solar lighting completed; 45 solar bollards operational."
+    },
+    {
+      "month": "August 2026",
+      "status": "Completed",
+      "treesPlanted": 30,
+      "treesTarget": 35,
+      "wasteRecycledKg": 110,
+      "wasteTarget": 120,
+      "waterSavedL": 3600,
+      "waterTarget": 3500,
+      "energySavedKwh": 1150,
+      "energyTarget": 1200,
+      "volunteers": 82,
+      "volunteersTarget": 80,
+      "completedInitiatives": 3,
+      "completedInitiativesTarget": 4,
+      "highlight": "Rooftop rainwater harvesting barrels installed on Block 1 & 2 community sheds."
+    },
+    {
+      "month": "July 2026",
+      "status": "Completed",
+      "treesPlanted": 24,
+      "treesTarget": 25,
+      "wasteRecycledKg": 95,
+      "wasteTarget": 100,
+      "waterSavedL": 3250,
+      "waterTarget": 3000,
+      "energySavedKwh": 1050,
+      "energyTarget": 1000,
+      "volunteers": 78,
+      "volunteersTarget": 75,
+      "completedInitiatives": 3,
+      "completedInitiativesTarget": 3,
+      "highlight": "Inaugural community clean-up drive and launch of household organic waste composting."
+    }
+  ]
+}

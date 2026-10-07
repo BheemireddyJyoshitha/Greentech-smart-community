@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Smart Community Initiatives</title>
+    <meta
+      name="description"
+      content="Login to Smart Community Initiatives. Access resident or administrator portal."
+    />
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Pure CSS3 Design System -->
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- Clean Minimal Navbar -->
+    <header class="site-header">
+      <div class="container">
+        <nav class="navbar" aria-label="Main Navigation">
+          <a href="/index.html" class="logo-link">
+            <span class="logo-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </span>
+            <span>Smart Community</span>
+          </a>
+
+          <div class="header-actions">
+            <a href="/index.html" class="btn btn-outline" style="padding: 8px 18px; font-size: 0.875rem;">
+              ← Back to Home
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Authentication Section -->
+    <main class="auth-wrapper">
+      <div class="auth-card">
+        <!-- Welcome Header -->
+        <div class="auth-header" style="margin-bottom: 20px;">
+          <span class="hero-kicker" id="auth-kicker" style="margin-bottom: 10px;">Welcome Back</span>
+          <h1 class="auth-title" id="role-login-heading">Resident Login</h1>
+          <p class="auth-subtitle" id="role-login-description">
+            Login to access your community dashboard.
+          </p>
+        </div>
+
+        <!-- Role Selector: [ Resident ] [ Admin ] (Resident selected by default) -->
+        <div class="role-selector-section" id="role-selection-view">
+          <span class="role-selector-label">Choose account type</span>
+          <div class="role-selector-tabs" role="tablist" aria-label="Choose account type">
+            <button
+              type="button"
+              class="role-tab-btn is-selected"
+              id="role-card-resident"
+              data-role="resident"
+              role="tab"
+              aria-selected="true"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>Resident</span>
+            </button>
+
+            <button
+              type="button"
+              class="role-tab-btn"
+              id="role-card-admin"
+              data-role="admin"
+              role="tab"
+              aria-selected="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Credentials View -->
+        <div class="credentials-view" id="credentials-view">
+          <!-- Error Alert Banner -->
+          <div class="error-banner" id="error-message" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span id="error-text">Invalid email or password.</span>
+          </div>
+
+          <!-- Login / Registration Form -->
+          <form id="login-form" novalidate>
+            <div class="form-group" id="register-name-group" style="display: none;">
+              <label for="full-name" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="full-name"
+                name="fullName"
+                class="form-input"
+                placeholder="Enter your full name"
+                maxlength="100"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email" class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="Enter your email"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                placeholder="Enter your password"
+                required
+                autocomplete="current-password"
+              />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="login-submit-btn">
+                Login
+              </button>
+            </div>
+          </form>
+
+          <!-- Resident Registration Mode Toggle -->
+          <div id="auth-mode-switch-wrap" style="margin-top: 16px; text-align: center; font-size: 0.875rem; color: var(--color-text-muted);">
+            <span id="auth-mode-prompt">New resident in the community?</span>
+            <button
+              type="button"
+              id="toggle-register-mode-btn"
+              class="demo-fill-link"
+              style="background: none; border: none; padding: 0; margin-left: 4px; font-family: inherit; font-size: 0.875rem;"
+            >
+              Create Resident Account
+            </button>
+          </div>
+
+          <!-- Demo Credentials Helper Box -->
+          <div class="demo-credentials-box" id="demo-credentials-box">
+            <div class="demo-credentials-header">
+              <span>Demo Credentials</span>
+              <button type="button" class="demo-fill-link" id="demo-fill-btn">Auto-fill</button>
+            </div>
+            <div class="demo-credentials-row">
+              <span>Resident:</span>
+              <code>resident@example.com / resident123</code>
+            </div>
+            <div class="demo-credentials-row">
+              <span>Admin:</span>
+              <code>admin@example.com / admin123</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">Smart Community Initiatives</div>
+          <p class="footer-tagline">Building a better community together.</p>
+          <p class="footer-copyright">&copy; 2026 Smart Community Initiatives. Powered by Firebase Authentication.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shared Data Store, Auth, Firebase & Login Script -->
+    <script src="/js/data-store.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script type="module" src="/src/firebase.ts"></script>
+    <script src="/js/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dmg-1",
+    "damageType": "Broken Street Light",
+    "block": "Block 2",
+    "location": "North Entrance near playground walkway",
+    "description": "The overhead pole lamp is flickering and completely shuts off past 9:00 PM, causing poor visibility.",
+    "status": "In Progress",
+    "date": "Oct 1, 2026",
+    "image": ""
+  },
+  {
+    "id": "dmg-2",
+    "damageType": "Damaged Pathway Pavers",
+    "block": "Block 5",
+    "location": "West connector path beside residential garden",
+    "description": "Several concrete paving stones have cracked and shifted upwards, creating a tripping hazard for elderly residents.",
+    "status": "Accepted",
+    "date": "Sep 28, 2026",
+    "image": ""
+  },
+  {
+    "id": "dmg-3",
+    "damageType": "Sprinkler Valve Leak",
+    "block": "Block 1",
+    "location": "Central lawn irrigation controller",
+    "description": "High-pressure valve continuously drips, creating a pool of muddy water onto the pathway.",
+    "status": "Resolved",
+    "date": "Sep 24, 2026",
+    "image": ""
+  }
+]
