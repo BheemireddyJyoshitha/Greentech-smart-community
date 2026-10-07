@@ -1,20 +1,59 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🌱 GreenTech Smart Community
 
-# Run and deploy your AI Studio app
+GreenTech Smart Community is a web-based community management platform designed for gated residential communities.
 
-This contains everything you need to run your app locally.
+The platform provides a centralized place for residents and administrators to manage community activities, report issues, participate in initiatives, conduct polls, and track completed community projects.
 
-View your app in AI Studio: https://ai.studio/apps/97036989-fb84-4103-b948-01251d072c4b
+## 🎯 Objective
 
-## Run Locally
+The main objective of GreenTech Smart Community is to make community participation more organized, transparent, and accessible by bringing important community activities into one platform.
 
-**Prerequisites:**  Node.js
+## 👥 User Roles
 
+### Resident
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- View community announcements
+- Report maintenance issues and damages
+- Suggest community initiatives
+- Participate in polls
+- Volunteer for community activities
+- View completed community projects
+- View before-and-after project results
+
+### Administrator
+
+- Manage announcements
+- Review resident reports
+- Manage community initiatives
+- Create and manage polls
+- Manage community activities
+- Track community impact
+
+## ✨ Features
+
+- 🏠 Community Dashboard
+- 📢 Announcements
+- 🛠️ Issue & Damage Reporting
+- 💡 Community Initiatives
+- 🗳️ Polls
+- 🤝 Volunteer Activities
+- 📊 Impact Tracking
+- 🖼️ Before-and-After Project Evidence
+- 👤 Resident and Administrator Management
+
+## 🔄 Core Workflow
+
+```text
+Problems
+   ↓
+Ideas / Reports
+   ↓
+Review
+   ↓
+Initiative
+   ↓
+Participation
+   ↓
+Completion
+   ↓
+Measurable Impact
