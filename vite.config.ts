@@ -16,7 +16,8 @@ export default defineConfig(() => {
     '/admin/manage.html': '/admin-manage.html',
   };
 
-  return {
+return {
+    base: '/Greentech-smart-community/',
     plugins: [
       react(),
       tailwindcss(),
