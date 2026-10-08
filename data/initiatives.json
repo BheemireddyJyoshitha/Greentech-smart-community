@@ -1,0 +1,34 @@
+[
+  {
+    "id": "init-1",
+    "name": "Solar Pathway Lighting & Energy Autonomy",
+    "category": "Sustainability",
+    "shortDescription": "Installing solar-powered LED pathway luminaires along pedestrian routes to enhance evening safety and decrease common area power bills.",
+    "status": "In Progress",
+    "date": "Started August 10, 2026"
+  },
+  {
+    "id": "init-2",
+    "name": "Community Herb Garden & Composting Hub",
+    "category": "Environment",
+    "shortDescription": "Creating raised garden beds, rain catchers, and an organic community composting facility behind Blocks 3 and 4.",
+    "status": "In Progress",
+    "date": "Started September 5, 2026"
+  },
+  {
+    "id": "init-3",
+    "name": "Children's Sensory Playground Upgrade",
+    "category": "Recreation",
+    "shortDescription": "Replacing aged playground equipment with inclusive sensory swings, soft-cushion rubber flooring, and natural timber climbing structures.",
+    "status": "Planning",
+    "date": "Proposed September 20, 2026"
+  },
+  {
+    "id": "init-4",
+    "name": "Rainwater Harvesting & Garden Irrigation",
+    "category": "Water Conservation",
+    "shortDescription": "Harvesting roof runoff from community buildings to feed gravity-assisted drip irrigation lines for neighborhood greenery.",
+    "status": "Under Review",
+    "date": "Proposed September 30, 2026"
+  }
+]

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Management Console - Smart Community Admin</title>
+    <meta name="description" content="Manage announcements, polls, initiative suggestions, and damage reports." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module" crossorigin src="/Greentech-smart-community/assets/firebase-BOpdD38i.js"></script>
+    <link rel="stylesheet" crossorigin href="/Greentech-smart-community/assets/style-9t8ZvF8z.css">
+  </head>
+  <body>
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-nav">
+          <a href="/index.html" class="logo-link" title="Go to Home Page">
+            <span class="logo-icon" aria-hidden="true" style="background-color: var(--color-soft-blue); color: #2F696D;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </span>
+            <span>Smart Community Admin</span>
+          </a>
+
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <nav style="display: flex; gap: 16px; align-items: center;" class="hidden md:flex">
+              <a href="index.html" style="font-weight: 500; color: var(--color-text-muted); font-size: 0.9rem;">Home</a>
+              <a href="admin-dashboard.html" style="font-weight: 500; color: var(--color-text-muted); font-size: 0.9rem;">Admin Dashboard</a>
+              <a href="admin-manage.html" style="font-weight: 700; color: var(--color-primary); font-size: 0.9rem;">Management Console</a>
+            </nav>
+
+            <div class="user-profile-badge">
+              <div class="user-avatar" style="background-color: var(--color-soft-blue); color: #265B5F;">A</div>
+              <div class="user-info">
+                <span class="user-name">Administrator</span>
+                <span class="user-role-label">Console</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline" onclick="logout()" style="padding: 7px 16px; font-size: 0.85rem;">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="dashboard-main">
+      <div class="container">
+        <!-- Title -->
+        <div class="dashboard-welcome" style="margin-bottom: 24px;">
+          <h1>Community Management Console</h1>
+          <p>Triage resident submissions, launch official polls, and broadcast announcements.</p>
+        </div>
+
+        <!-- 6 SIMPLE TABS NAV -->
+        <div class="admin-tabs-nav" role="tablist">
+          <button type="button" class="admin-tab-btn is-active" data-tab-target="announcements" role="tab">
+            <span>Announcements</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab-target="polls" role="tab">
+            <span>Polls</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab-target="suggestions" role="tab">
+            <span>Initiative Suggestions</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab-target="damage" role="tab">
+            <span>Damage Reports</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab-target="projects" role="tab">
+            <span>Projects</span>
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab-target="impact" role="tab">
+            <span>Monthly Impact</span>
+          </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 1: ANNOUNCEMENTS -->
+        <!-- ========================================== -->
+        <section class="admin-tab-panel is-active" id="tab-announcements">
+          <div class="admin-form-box">
+            <div style="margin-bottom: 20px;">
+              <span class="block-kicker">Broadcast Notice</span>
+              <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--color-text);">Create New Announcement</h2>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 4px;">
+                Announcements published here will immediately appear in the resident portal.
+              </p>
+            </div>
+
+            <div id="announcement-success-alert" class="initiative-alert" style="display: none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Announcement published successfully! Residents can now see it on their dashboard.</span>
+            </div>
+
+            <form id="create-announcement-form">
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="ann-title" class="form-label">Title *</label>
+                  <input type="text" id="ann-title" class="form-input" placeholder="e.g. Tree Plantation Drive" value="Tree Plantation Drive" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="ann-initiative" class="form-label">Related Initiative *</label>
+                  <input type="text" id="ann-initiative" class="form-input" placeholder="e.g. Community Garden" value="Community Garden" required />
+                </div>
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="ann-location" class="form-label">Location *</label>
+                  <input type="text" id="ann-location" class="form-input" placeholder="e.g. Block C Garden" value="Block C Garden" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="ann-date" class="form-label">Date *</label>
+                  <input type="text" id="ann-date" class="form-input" placeholder="e.g. 12 October 2026" value="12 October 2026" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ann-desc" class="form-label">Description *</label>
+                <textarea id="ann-desc" class="form-input" rows="3" placeholder="Provide event details, instructions for residents, or scheduled timings..." required>Join us this weekend for our autumn greening drive! We will plant 40 native saplings and lay compost beds. Light refreshments provided.</textarea>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary" style="padding: 12px 28px;">
+                  Publish Announcement
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Published Announcements Table -->
+          <div class="dashboard-block">
+            <div class="block-header">
+              <h3 class="block-title">Admin Published Broadcasts</h3>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Title</th>
+                    <th>Related Initiative</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-announcements-list">
+                  <!-- Populated dynamically by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: POLLS -->
+        <!-- ========================================== -->
+        <section class="admin-tab-panel" id="tab-polls">
+          <div class="admin-form-box">
+            <div style="margin-bottom: 20px;">
+              <span class="block-kicker">Resident Survey</span>
+              <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--color-text);">Publish New Community Poll</h2>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 4px;">
+                Create a poll with up to 4 options. Published polls immediately appear on the resident Polls page.
+              </p>
+            </div>
+
+            <div id="poll-success-alert" class="initiative-alert" style="display: none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Poll published! It is now live on the resident Polls page.</span>
+            </div>
+
+            <form id="create-poll-form">
+              <div class="form-group">
+                <label for="poll-q" class="form-label">Poll Question *</label>
+                <input type="text" id="poll-q" class="form-input" placeholder="e.g. Which community workshop topic would you like to attend next month?" required />
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="poll-opt-1" class="form-label">Option 1 *</label>
+                  <input type="text" id="poll-opt-1" class="form-input" placeholder="e.g. Urban Composting & Soil Care" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="poll-opt-2" class="form-label">Option 2 *</label>
+                  <input type="text" id="poll-opt-2" class="form-input" placeholder="e.g. Home Solar Panel Benefits" required />
+                </div>
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="poll-opt-3" class="form-label">Option 3</label>
+                  <input type="text" id="poll-opt-3" class="form-input" placeholder="e.g. Rainwater Barrel Setup" />
+                </div>
+
+                <div class="form-group">
+                  <label for="poll-opt-4" class="form-label">Option 4</label>
+                  <input type="text" id="poll-opt-4" class="form-input" placeholder="e.g. Zero-Waste Home Habits" />
+                </div>
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="poll-start-date" class="form-label">Start Date</label>
+                  <input type="text" id="poll-start-date" class="form-input" placeholder="e.g. October 5, 2026" value="October 5, 2026" />
+                </div>
+
+                <div class="form-group">
+                  <label for="poll-end-date" class="form-label">End Date</label>
+                  <input type="text" id="poll-end-date" class="form-input" placeholder="e.g. October 20, 2026" value="October 20, 2026" />
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary" style="padding: 12px 28px;">
+                  Publish Poll
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Active Polls List -->
+          <div class="dashboard-block">
+            <div class="block-header">
+              <h3 class="block-title">Admin Published Polls</h3>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Question</th>
+                    <th>Options</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-polls-list">
+                  <!-- Populated by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: INITIATIVE SUGGESTIONS -->
+        <!-- ========================================== -->
+        <section class="admin-tab-panel" id="tab-suggestions">
+          <div class="dashboard-block">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Review Queue</span>
+                <h2 class="block-title">Resident Initiative Proposals</h2>
+              </div>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Initiative</th>
+                    <th>Description</th>
+                    <th>Submitted by</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-suggestions-table-body">
+                  <!-- Populated by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: DAMAGE REPORTS -->
+        <!-- ========================================== -->
+        <section class="admin-tab-panel" id="tab-damage">
+          <div class="dashboard-block">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Maintenance Oversight</span>
+                <h2 class="block-title">All Resident Damage Reports</h2>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted);">
+                Workflow: <strong>Pending → Accepted → In Progress → Resolved</strong>
+              </p>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Damage Type</th>
+                    <th>Block & Location</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Current Status</th>
+                    <th>Change Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-damage-table-body">
+                  <!-- Populated by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 5: PROJECTS -->
+        <!-- ========================================== -->
+        <section class="admin-tab-panel" id="tab-projects">
+          <!-- Add Project Form -->
+          <div class="admin-form-box">
+            <div style="margin-bottom: 20px;">
+              <span class="block-kicker">New Physical Project</span>
+              <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--color-text);">Add Before → After Project</h2>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 4px;">
+                Showcase completed community transformations to inspire residents and highlight physical improvements.
+              </p>
+            </div>
+
+            <!-- Image handling prototype notice -->
+            <div style="background-color: #FAFBF9; border: 1px dashed var(--color-border); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 20px; font-size: 0.85rem; color: var(--color-text-muted);">
+              <strong>Prototype Image Notice:</strong> Local file inputs use browser <code>FileReader</code> / <code>localStorage</code> for demonstration purposes. Images are not permanently stored in cloud object storage in this frontend phase. You can also pick preloaded sample images from <code>images/projects/</code>.
+            </div>
+
+            <div id="project-success-alert" class="initiative-alert" style="display: none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Project published successfully! It now appears on the resident Community Projects page.</span>
+            </div>
+
+            <form id="create-project-form">
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="proj-name" class="form-label">Project Name *</label>
+                  <input type="text" id="proj-name" class="form-input" placeholder="e.g. Community Garden Restoration" value="Community Garden Restoration" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="proj-initiative" class="form-label">Related Initiative *</label>
+                  <input type="text" id="proj-initiative" class="form-input" placeholder="e.g. Urban Agriculture & Green Spaces" value="Urban Agriculture & Green Spaces" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="proj-desc" class="form-label">Description *</label>
+                <textarea id="proj-desc" class="form-input" rows="2" placeholder="Describe the physical work done..." required>Transformed an untended dirt patch into 16 organic vegetable and herb planter beds with rain collection barrels.</textarea>
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="proj-before-select" class="form-label">Before Image *</label>
+                  <select id="proj-before-select" class="form-input">
+                    <option value="/images/projects/before-garden.jpg">Garden Before (before-garden.jpg)</option>
+                    <option value="/images/projects/before-pathway.jpg">Pathway Before (before-pathway.jpg)</option>
+                    <option value="custom">Upload custom local file via FileReader...</option>
+                  </select>
+                  <input type="file" id="proj-before-file" class="form-input" accept="image/*" style="display: none; margin-top: 8px; padding: 8px;" />
+                </div>
+
+                <div class="form-group">
+                  <label for="proj-after-select" class="form-label">After Image *</label>
+                  <select id="proj-after-select" class="form-input">
+                    <option value="/images/projects/after-garden.jpg">Garden After (after-garden.jpg)</option>
+                    <option value="/images/projects/after-pathway.jpg">Pathway After (after-pathway.jpg)</option>
+                    <option value="custom">Upload custom local file via FileReader...</option>
+                  </select>
+                  <input type="file" id="proj-after-file" class="form-input" accept="image/*" style="display: none; margin-top: 8px; padding: 8px;" />
+                </div>
+              </div>
+
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="proj-date" class="form-label">Completion Date *</label>
+                  <input type="text" id="proj-date" class="form-input" placeholder="e.g. October 2026" value="October 2026" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="proj-impact" class="form-label">Community Impact *</label>
+                  <input type="text" id="proj-impact" class="form-input" placeholder="e.g. 25 plants added, 18 residents participated" value="25 plants added, 18 residents participated" required />
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary" style="padding: 12px 28px;">
+                  Publish Project
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Projects Table -->
+          <div class="dashboard-block">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Live Feed</span>
+                <h3 class="block-title">Published Projects</h3>
+              </div>
+              <a href="projects.html" class="btn btn-outline" style="font-size: 0.85rem;">
+                View Resident Before/After Page →
+              </a>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Project Name</th>
+                    <th>Related Initiative</th>
+                    <th>Impact Summary</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-projects-table-body">
+                  <!-- Populated dynamically by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 6: MONTHLY IMPACT -->
+        <!-- ========================================== -->
+        <section class="admin-tab-panel" id="tab-impact">
+          <div class="admin-form-box">
+            <div style="margin-bottom: 20px;">
+              <span class="block-kicker">Environmental Metrics</span>
+              <h2 style="font-size: 1.35rem; font-weight: 700; color: var(--color-text);">Update Monthly Community Impact</h2>
+              <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 4px;">
+                Updates saved here immediately reflect on the Resident Impact page.
+              </p>
+            </div>
+
+            <div id="impact-success-alert" class="initiative-alert" style="display: none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Monthly impact metrics updated successfully! Residents can now view the latest milestones.</span>
+            </div>
+
+            <form id="update-impact-form">
+              <div class="form-grid-2col">
+                <div class="form-group">
+                  <label for="impact-month" class="form-label">Month *</label>
+                  <select id="impact-month" class="form-select" required>
+                    <option value="October 2026">October 2026</option>
+                    <option value="September 2026">September 2026</option>
+                    <option value="August 2026">August 2026</option>
+                    <option value="July 2026">July 2026</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="impact-status" class="form-label">Status *</label>
+                  <select id="impact-status" class="form-select" required>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="impact-trees" class="form-label">Trees Planted *</label>
+                  <input type="number" id="impact-trees" class="form-input" value="32" min="0" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="impact-waste" class="form-label">Waste Recycled (kg) *</label>
+                  <input type="number" id="impact-waste" class="form-input" value="126" min="0" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="impact-water" class="form-label">Water Saved (L) *</label>
+                  <input type="number" id="impact-water" class="form-input" value="3250" min="0" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="impact-energy" class="form-label">Energy Saved (kWh) *</label>
+                  <input type="number" id="impact-energy" class="form-input" value="1240" min="0" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="impact-volunteers" class="form-label">Volunteers *</label>
+                  <input type="number" id="impact-volunteers" class="form-input" value="84" min="0" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="impact-initiatives" class="form-label">Initiatives Completed *</label>
+                  <input type="number" id="impact-initiatives" class="form-input" value="7" min="0" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="impact-highlight" class="form-label">Monthly Highlight</label>
+                <input
+                  type="text"
+                  id="impact-highlight"
+                  class="form-input"
+                  value="Groundbreaking of Block 4 Herb Garden & expansion of solar pathway lighting to the West Loop."
+                />
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
+                <button type="submit" class="btn btn-primary" style="padding: 12px 28px;">
+                  Save Monthly Impact
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="dashboard-block">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Environmental Metrics</span>
+                <h2 class="block-title">Monthly Community Impact Records</h2>
+              </div>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Trees Planted</th>
+                    <th>Waste Recycled</th>
+                    <th>Water Saved</th>
+                    <th>Energy Saved</th>
+                    <th>Volunteers</th>
+                    <th>Initiatives</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-impact-table-body">
+                  <!-- Dynamically populated from DataStore by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">Smart Community Initiatives - Administrator Management Console</div>
+          <p class="footer-tagline">Building a better community together.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="/js/data-store.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

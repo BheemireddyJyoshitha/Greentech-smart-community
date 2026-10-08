@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrator Dashboard - Smart Community Initiatives</title>
+    <meta name="description" content="Community management dashboard for administrators." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module" crossorigin src="/Greentech-smart-community/assets/firebase-BOpdD38i.js"></script>
+    <link rel="stylesheet" crossorigin href="/Greentech-smart-community/assets/style-9t8ZvF8z.css">
+  </head>
+  <body>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-nav">
+          <a href="/index.html" class="logo-link" title="Go to Home Page">
+            <span class="logo-icon" aria-hidden="true" style="background-color: var(--color-soft-blue); color: #2F696D;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </span>
+            <span>Smart Community Admin</span>
+          </a>
+
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <nav style="display: flex; gap: 16px; align-items: center;" class="hidden md:flex">
+              <a href="index.html" style="font-weight: 500; color: var(--color-text-muted); font-size: 0.9rem;">Home</a>
+              <a href="admin-dashboard.html" style="font-weight: 700; color: var(--color-primary); font-size: 0.9rem;">Admin Dashboard</a>
+              <a href="admin-manage.html" style="font-weight: 500; color: var(--color-text-muted); font-size: 0.9rem;">Management Console</a>
+            </nav>
+
+            <div class="user-profile-badge">
+              <div class="user-avatar" style="background-color: var(--color-soft-blue); color: #265B5F;">A</div>
+              <div class="user-info">
+                <span class="user-name">Administrator</span>
+                <span class="user-role-label">Community Manager</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline" onclick="logout()" style="padding: 7px 16px; font-size: 0.85rem;">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <div class="container">
+        <!-- Welcome Banner -->
+        <div class="dashboard-welcome" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <h1>Admin Command Center</h1>
+            <p>Real-time community operations, census metrics, and resident submissions oversight.</p>
+          </div>
+          <div>
+            <a href="admin-manage.html" class="btn btn-primary" style="font-size: 0.9rem; padding: 10px 22px;">
+              Open Management Console →
+            </a>
+          </div>
+        </div>
+
+        <!-- STATISTICS CARDS (CLEAN STATISTICS) -->
+        <div class="admin-stat-grid">
+          <!-- Total Blocks -->
+          <div class="stat-card-clean">
+            <span class="stat-card-val" id="stat-blocks">8</span>
+            <span class="stat-card-lbl">Total Blocks</span>
+          </div>
+
+          <!-- Total Families -->
+          <div class="stat-card-clean">
+            <span class="stat-card-val" id="stat-families">420</span>
+            <span class="stat-card-lbl">Total Families</span>
+          </div>
+
+          <!-- Total Residents -->
+          <div class="stat-card-clean">
+            <span class="stat-card-val" id="stat-residents">1,280</span>
+            <span class="stat-card-lbl">Total Residents</span>
+          </div>
+
+          <!-- Active Initiatives -->
+          <div class="stat-card-clean">
+            <span class="stat-card-val" id="stat-initiatives">12</span>
+            <span class="stat-card-lbl">Active Initiatives</span>
+          </div>
+
+          <!-- Pending Suggestions -->
+          <div class="stat-card-clean">
+            <span class="stat-card-val stat-val-amber" id="stat-pending-sug">1</span>
+            <span class="stat-card-lbl">Pending Suggestions</span>
+          </div>
+
+          <!-- Pending Damage Reports -->
+          <div class="stat-card-clean">
+            <span class="stat-card-val stat-val-amber" id="stat-pending-damage">1</span>
+            <span class="stat-card-lbl">Pending Damage Reports</span>
+          </div>
+
+          <!-- Active Polls -->
+          <div class="stat-card-clean">
+            <span class="stat-card-val stat-val-blue" id="stat-active-polls">2</span>
+            <span class="stat-card-lbl">Active Polls</span>
+          </div>
+
+          <!-- Community Health Status -->
+          <div class="stat-card-clean" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <span class="status-badge status-approved" style="font-size: 0.9rem; padding: 6px 14px; margin-bottom: 6px;">Optimal</span>
+            <span class="stat-card-lbl">Community Operations</span>
+          </div>
+        </div>
+
+        <!-- QUICK MANAGEMENT TILES -->
+        <div class="dashboard-block">
+          <div class="block-header">
+            <div>
+              <span class="block-kicker">Modules</span>
+              <h2 class="block-title">Administrative Operations</h2>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- 1. Announcements -->
+            <a href="admin-manage.html?tab=announcements" class="dash-card" style="text-decoration: none;">
+              <div class="dash-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m3 11 18-5v12L3 14v-3z"></path>
+                  <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                </svg>
+              </div>
+              <h3 class="dash-card-title">Broadcast Announcements</h3>
+              <p class="dash-card-text">
+                Publish official notices and alerts that immediately display on all resident dashboards.
+              </p>
+            </a>
+
+            <!-- 2. Polls -->
+            <a href="admin-manage.html?tab=polls" class="dash-card" style="text-decoration: none;">
+              <div class="dash-card-icon" style="background-color: var(--color-soft-blue); color: #2F696D;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 20V10"></path>
+                  <path d="M12 20V4"></path>
+                  <path d="M6 20v-6"></path>
+                </svg>
+              </div>
+              <h3 class="dash-card-title">Manage Community Polls</h3>
+              <p class="dash-card-text">
+                Create new voting questions with custom options and publish directly to the resident polls page.
+              </p>
+            </a>
+
+            <!-- 3. Initiative Suggestions -->
+            <a href="admin-manage.html?tab=suggestions" class="dash-card" style="text-decoration: none;">
+              <div class="dash-card-icon" style="background-color: var(--color-warm-accent-subtle); color: #8C6718;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="16"></line>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+              </div>
+              <h3 class="dash-card-title">Review Suggestions</h3>
+              <p class="dash-card-text">
+                Accept (Approve) or Reject initiative proposals submitted by community residents.
+              </p>
+            </a>
+
+            <!-- 4. Damage Reports -->
+            <a href="admin-manage.html?tab=damage" class="dash-card" style="text-decoration: none;">
+              <div class="dash-card-icon" style="background-color: #FEE2E2; color: #991B1B;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <h3 class="dash-card-title">Damage & Repairs</h3>
+              <p class="dash-card-text">
+                Advance maintenance status through Pending → Accepted → In Progress → Resolved.
+              </p>
+            </a>
+
+            <!-- 5. Projects -->
+            <a href="admin-manage.html?tab=projects" class="dash-card" style="text-decoration: none;">
+              <div class="dash-card-icon">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </div>
+              <h3 class="dash-card-title">Before & After Projects</h3>
+              <p class="dash-card-text">
+                Inspect physical transformation projects and monitor construction milestones.
+              </p>
+            </a>
+
+            <!-- 6. Monthly Impact -->
+            <a href="admin-manage.html?tab=impact" class="dash-card" style="text-decoration: none;">
+              <div class="dash-card-icon" style="background-color: var(--color-light-green); color: var(--color-primary);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <h3 class="dash-card-title">Monthly Impact Metrics</h3>
+              <p class="dash-card-text">
+                Monitor kilowatt-hours saved, kilograms of waste diverted, and volunteer hours.
+              </p>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">Smart Community Initiatives - Administrator Console</div>
+          <p class="footer-tagline">Building a better community together.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Script -->
+    <script src="/js/data-store.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

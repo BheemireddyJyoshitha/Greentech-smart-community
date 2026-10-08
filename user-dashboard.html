@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resident Portal - Smart Community Initiatives</title>
+    <meta
+      name="description"
+      content="Resident dashboard for Smart Community Initiatives. Participate in community announcements, active initiatives, and polls."
+    />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Pure CSS3 Design System -->
+    <script type="module" crossorigin src="/Greentech-smart-community/assets/firebase-BOpdD38i.js"></script>
+    <link rel="stylesheet" crossorigin href="/Greentech-smart-community/assets/style-9t8ZvF8z.css">
+  </head>
+  <body>
+    <!-- Mobile Header Bar -->
+    <header class="portal-mobile-bar">
+      <a href="/index.html" class="logo-link" title="Go to Home Page">
+        <span class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </span>
+        <span style="font-size: 1.1rem;">Smart Community</span>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="btn btn-outline" onclick="logout()" style="padding: 6px 14px; font-size: 0.85rem;">
+          Logout
+        </button>
+        <button type="button" class="mobile-toggle" id="portal-mobile-toggle" aria-label="Toggle navigation drawer">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="portal-layout">
+      <!-- SIDEBAR NAVIGATION -->
+      <aside class="portal-sidebar" id="portal-sidebar" aria-label="Portal Navigation">
+        <!-- Brand -->
+        <div class="portal-brand">
+          <a href="/index.html" class="logo-link" title="Go to Home Page">
+            <span class="logo-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </span>
+            <span style="font-size: 1.1rem;">Smart Community</span>
+          </a>
+          <button type="button" class="modal-close-icon" id="close-sidebar-btn" style="display: none;">✕</button>
+        </div>
+
+        <!-- Navigation Links -->
+        <ul class="portal-nav-list">
+          <li class="portal-nav-item active">
+            <a href="#overview-section">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="initiatives.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+              <span>Initiatives</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="polls.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 20V10"></path>
+                <path d="M12 20V4"></path>
+                <path d="M6 20v-6"></path>
+              </svg>
+              <span>Polls</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="damage-reports.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Damage Reports</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="projects.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span>Projects</span>
+            </a>
+          </li>
+          <li class="portal-nav-item">
+            <a href="impact.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <span>Impact</span>
+            </a>
+          </li>
+          <li class="portal-nav-item logout-item" style="margin-top: auto;">
+            <button type="button" onclick="logout()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Logout</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Sidebar Profile Footer -->
+        <div class="portal-sidebar-footer">
+          <div class="user-profile-badge">
+            <div class="user-avatar" id="profile-avatar">R</div>
+            <div class="user-info">
+              <span class="user-name" id="profile-name">Resident</span>
+              <span class="user-role-label">Resident Account</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <main class="portal-main">
+        <div class="portal-container">
+          <!-- GREETING -->
+          <div class="dashboard-greeting-wrap" id="overview-section" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+            <div>
+              <h1 class="dashboard-greeting-title" id="greeting-name">Welcome back, Resident 👋</h1>
+              <p class="dashboard-greeting-sub">Stay informed, vote on community priorities, and propose neighborhood improvements.</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="resident-header-logout-btn" onclick="logout()" style="padding: 8px 18px; font-size: 0.875rem;">
+              Logout
+            </button>
+          </div>
+
+          <!-- QUICK ACTIONS -->
+          <div class="quick-actions-section">
+            <div class="quick-actions-grid">
+              <button type="button" class="quick-action-btn action-suggest" id="action-suggest">
+                <div class="quick-action-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                  </svg>
+                </div>
+                <span>Suggest an Initiative</span>
+              </button>
+
+              <button type="button" class="quick-action-btn action-damage" id="action-damage">
+                <div class="quick-action-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+                <span>Report a Damage</span>
+              </button>
+
+              <button type="button" class="quick-action-btn action-polls" id="action-polls">
+                <div class="quick-action-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 20V10"></path>
+                    <path d="M12 20V4"></path>
+                    <path d="M6 20v-6"></path>
+                  </svg>
+                </div>
+                <span>View Polls</span>
+              </button>
+
+              <button type="button" class="quick-action-btn action-impact" id="action-impact">
+                <div class="quick-action-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                </div>
+                <span>View Community Impact</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMMUNITY OVERVIEW (LOADED FROM community.json) -->
+          <div class="dashboard-block" id="community-overview-block">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Pulse</span>
+                <h2 class="block-title">Community Overview</h2>
+              </div>
+            </div>
+
+            <div class="glance-wrapper" style="padding: 28px 24px;">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <span class="stat-value" id="stat-blocks">8</span>
+                  <span class="stat-label">Blocks</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="stat-families">420</span>
+                  <span class="stat-label">Families</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="stat-residents">1,280</span>
+                  <span class="stat-label">Residents</span>
+                </div>
+                <div class="stat-item">
+                  <span class="stat-value" id="stat-initiatives">12</span>
+                  <span class="stat-label">Active Initiatives</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LATEST ANNOUNCEMENTS (LOADED FROM announcements.json) -->
+          <div class="dashboard-block" id="announcements-section">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Updates</span>
+                <h2 class="block-title">Latest Announcements</h2>
+              </div>
+            </div>
+
+            <div class="announcements-grid" id="announcements-container">
+              <!-- Dynamically populated from data/announcements.json -->
+            </div>
+          </div>
+
+          <!-- ACTIVE INITIATIVES (LOADED FROM initiatives.json) -->
+          <div class="dashboard-block" id="initiatives-section">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Collaborate</span>
+                <h2 class="block-title">Active Initiatives</h2>
+              </div>
+            </div>
+
+            <div class="initiatives-dash-grid" id="initiatives-container">
+              <!-- Dynamically populated from data/initiatives.json -->
+            </div>
+          </div>
+
+          <!-- ACTIVE POLLS (LOADED FROM polls.json) -->
+          <div class="dashboard-block" id="polls-section">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Your Voice</span>
+                <h2 class="block-title">Active Polls</h2>
+              </div>
+            </div>
+
+            <div class="polls-dash-grid" id="polls-container">
+              <!-- Dynamically populated from data/polls.json -->
+            </div>
+          </div>
+
+          <!-- COMMUNITY PROJECTS & IMPACT -->
+          <div class="dashboard-block" id="projects-section">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Milestones</span>
+                <h2 class="block-title">Ongoing Community Projects</h2>
+              </div>
+            </div>
+
+            <div style="background-color: #FFFFFF; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 28px 24px; box-shadow: var(--shadow-card);">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
+                <div>
+                  <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--color-text);">Solar Pathway Lighting Phase 1</h3>
+                  <p style="color: var(--color-text-muted); font-size: 0.9rem;">Clean energy infrastructure for Blocks 1 through 6 pedestrian corridors.</p>
+                </div>
+                <span class="status-badge status-in-progress">85% Complete</span>
+              </div>
+              <div style="background-color: var(--color-light-green); border-radius: var(--radius-full); height: 8px; width: 100%; overflow: hidden; margin-bottom: 12px;">
+                <div style="background-color: var(--color-primary); height: 100%; width: 85%; border-radius: var(--radius-full);"></div>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--color-text-subtle);">Target completion: October 2026 · Supervised by Block 2 Infrastructure Committee</p>
+            </div>
+          </div>
+
+          <!-- IMPACT SUMMARY SECTION -->
+          <div class="dashboard-block" id="impact-section">
+            <div class="block-header">
+              <div>
+                <span class="block-kicker">Outcomes</span>
+                <h2 class="block-title">Community Impact Summary</h2>
+              </div>
+            </div>
+
+            <div style="background-color: var(--color-light-green); border: 1px solid rgba(63, 111, 82, 0.15); border-radius: var(--radius-lg); padding: 32px 28px;">
+              <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--color-text); margin-bottom: 8px;">Better Community. Better Living.</h3>
+              <p style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 18px;">
+                Through active resident engagement across 8 blocks and 420 families, our initiatives have increased neighborhood green cover by 22% and reduced common area grid consumption by 38%.
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="index.html" class="btn btn-outline" style="background-color: #FFFFFF; font-size: 0.875rem;">Return to Public Home</a>
+                <button type="button" class="btn btn-primary" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="font-size: 0.875rem;">Back to Top</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL 1: ANNOUNCEMENT DETAILS -->
+    <div class="modal-backdrop" id="announcement-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card detail-modal-card">
+        <div class="detail-modal-header">
+          <span class="role-badge badge-resident" id="modal-ann-tag">Initiative</span>
+          <button type="button" class="modal-close-icon" data-close-modal aria-label="Close dialog">✕</button>
+        </div>
+        <img id="modal-ann-image" src="" alt="Announcement image" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-md); margin-bottom: 16px; display: none;" />
+        <h3 class="detail-modal-title" id="modal-ann-title" style="margin-bottom: 8px;"></h3>
+        <p style="font-size: 0.8rem; color: var(--color-text-subtle); margin-bottom: 14px;" id="modal-ann-date"></p>
+        <p style="font-size: 0.95rem; color: var(--color-text-muted); line-height: 1.6; margin-bottom: 18px;" id="modal-ann-details"></p>
+        <button type="button" class="btn btn-primary" data-close-modal style="width: 100%;">Close</button>
+      </div>
+    </div>
+
+    <!-- MODAL 2: SUGGEST AN INITIATIVE -->
+    <div class="modal-backdrop" id="suggest-initiative-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card detail-modal-card">
+        <div class="detail-modal-header">
+          <h3 class="detail-modal-title">Suggest an Initiative</h3>
+          <button type="button" class="modal-close-icon" data-close-modal aria-label="Close dialog">✕</button>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 20px;">
+          Submit your proposal for neighborhood improvements, environmental ideas, or shared amenities.
+        </p>
+        <form id="suggest-initiative-form">
+          <div class="form-group">
+            <label for="suggest-title" class="form-label">Initiative Title</label>
+            <input type="text" id="suggest-title" class="form-input" placeholder="e.g. Weekend Composting Workshop" required />
+          </div>
+          <div class="form-group">
+            <label for="suggest-category" class="form-label">Category</label>
+            <select id="suggest-category" class="form-input" style="cursor: pointer;">
+              <option value="Sustainability">Sustainability</option>
+              <option value="Environment">Environment</option>
+              <option value="Recreation">Recreation</option>
+              <option value="Safety">Safety & Infrastructure</option>
+              <option value="Community Events">Community Events</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="suggest-desc" class="form-label">Brief Description</label>
+            <textarea id="suggest-desc" class="form-input" rows="3" placeholder="Explain the benefit to the community..." required style="resize: vertical;"></textarea>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 22px;">
+            <button type="button" class="btn btn-outline" data-close-modal style="flex: 1;">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Proposal</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 3: REPORT A DAMAGE -->
+    <div class="modal-backdrop" id="report-damage-modal" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card detail-modal-card">
+        <div class="detail-modal-header">
+          <h3 class="detail-modal-title">Report Maintenance or Damage</h3>
+          <button type="button" class="modal-close-icon" data-close-modal aria-label="Close dialog">✕</button>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-bottom: 20px;">
+          Help keep our community safe and functional by alerting administrators of issues.
+        </p>
+        <form id="report-damage-form">
+          <div class="form-group">
+            <label for="damage-type" class="form-label">Issue Type</label>
+            <select id="damage-type" class="form-input" style="cursor: pointer;">
+              <option value="Lighting">Streetlight / Corridor Light Failure</option>
+              <option value="Pavement">Cracked Pavement / Walkway Hazard</option>
+              <option value="Waste">Trash / Bin Overflow</option>
+              <option value="Plumbing">Water Leakage / Sprinkler Issue</option>
+              <option value="Playground">Playground / Amenity Damage</option>
+              <option value="Other">Other Maintenance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="damage-location" class="form-label">Location (Block / Area)</label>
+            <input type="text" id="damage-location" class="form-input" placeholder="e.g. Block 3 near East Entrance" required />
+          </div>
+          <div class="form-group">
+            <label for="damage-details" class="form-label">Details</label>
+            <textarea id="damage-details" class="form-input" rows="3" placeholder="Describe the damage..." required style="resize: vertical;"></textarea>
+          </div>
+          <div style="display: flex; gap: 10px; margin-top: 22px;">
+            <button type="button" class="btn btn-outline" data-close-modal style="flex: 1;">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Submit Report</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Shared Data Store, Auth, Firebase & Resident Dashboard Scripts -->
+    <script src="/js/data-store.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/user-dashboard.js"></script>
+  </body>
+</html>
