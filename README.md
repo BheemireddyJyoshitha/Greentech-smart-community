@@ -3,11 +3,9 @@
 GreenTech Smart Community is a web-based community management platform designed for gated residential communities.
 
 The platform provides a centralized place for residents and administrators to manage community activities, report issues, participate in initiatives, conduct polls, and track completed community projects.
-🌏 Live Demo
+
+## 🌏 Live Demo
 Live Website: https://greentech-smart-city-initiative-for-sustainabilit.ai.studio/index.html
-
-GitHub Repository: 
-
 
 ## 🎯 Objective
 
