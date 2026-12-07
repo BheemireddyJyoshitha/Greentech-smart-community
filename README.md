@@ -6,7 +6,6 @@ The platform provides a centralized place for residents and administrators to ma
 
 ## 🌏 Live Demo
 Live Website: https://greentech-smart-city-initiative-for-sustainabilit.ai.studio/index.html
-
 ## 🎯 Objective
 
 The main objective of GreenTech Smart Community is to make community participation more organized, transparent, and accessible by bringing important community activities into one platform.
